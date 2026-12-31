@@ -26,8 +26,8 @@ jobs:
       - name: Setup pnpm and Node.js
         uses: pnpm/setup@v2
         with:
-          version: 12.4.2
-          runtime: node@22
+          version: 12.25.1
+          runtime: node@26
           cache: true
           install: true
 

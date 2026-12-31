@@ -12,32 +12,32 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 	links: [
 		{
 			name: "X",
-			icon: "fa6-brands:x-twitter",
+			icon: "fa7-brands:x-twitter",
 			url: "https://x.com/LongZunNB",
 		},
 		{
 			name: "Steam",
-			icon: "fa6-brands:steam",
+			icon: "fa7-brands:steam",
 			url: "https://steamcommunity.com/profiles/76561199754303717/",
 		},
 		{
 			name: "GitHub",
-			icon: "fa6-brands:github",
+			icon: "fa7-brands:github",
 			url: "https://github.com/wyl9178",
 		},
 		{
 			name: "Bilibili",
-			icon: "fa6-brands:bilibili",
+			icon: "fa7-brands:bilibili",
 			url: "https://space.bilibili.com/3546704626322093",
 		},
 		{
 			name: "Telegram",
-			icon: "fa6-brands:telegram",
+			icon: "fa7-brands:telegram",
 			url: "https://t.me/ysdtWYLNB",
 		},
         {
 			name: "tiktok",
-			icon: "fa6-brands:tiktok",
+			icon: "fa7-brands:tiktok",
 			url: "https://www.douyin.com/user/MS4wLjABAAAAUQAkKBeDuCLNR0SY052hvOcVBca2P9fCeWAxjbLE4CfohMtjBMp3VJh3uF2QWS3j?from_tab_name=main&relation=0&vid=7534151914452782393",
 		},
 	],

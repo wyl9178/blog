@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.4.2",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,15 +11,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/svelte": "^9.0.1",
-    "@iconify-json/fa6-brands": "^1.2.6",
-    "@iconify-json/fa6-regular": "^1.2.4",
-    "@iconify-json/fa6-solid": "^1.2.4",
-    "@iconify-json/material-symbols": "^1.2.92",
-    "@iconify-json/simple-icons": "^1.2.93",
-    "astro": "^7.3.5",
-    "sharp": "^0.35.4",
-    "shirones": "^0.1.5",
-    "svelte": "^5.57.0"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/svelte": "^9.1.6",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5",
+    "shirones": "^0.1.7",
+    "svelte": "^5.57.3",
+    "typescript": "^6.0.3"
   }
 }

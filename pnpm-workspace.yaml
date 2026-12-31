@@ -1,10 +1,11 @@
 # Lets these dependencies run their install scripts.
 # sharp powers Astro's image optimisation and will not work without it.
+nodeLinker: hoisted
 allowBuilds:
   esbuild: true
   sharp: true
 minimumReleaseAgeExclude:
-  - shirones@0.1.5
+  - shirones@0.1.7
 onlyBuiltDependencies:
   - esbuild
   - sharp
