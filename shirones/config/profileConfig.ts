@@ -33,7 +33,7 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 		{
 			name: "Telegram",
 			icon: "fa7-brands:telegram",
-			url: "https://t.me/ysdtWYLNB",
+			url: "https://t.me/WYLZNB"
 		},
         {
 			name: "tiktok",
