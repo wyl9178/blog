@@ -38,6 +38,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:home-outline-rounded",
 		pageKey: "home",
 	},
+	NewYear: {
+		name: "2027 新年",
+		url: "/newyear/",
+		icon: "material-symbols:celebration-outline-rounded",
+	},
 	Friends: {
 		name: i18n(I18nKey.friends),
 		url: "/friends/",
@@ -104,6 +109,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 const defaultNavBarConfig: NavBarConfig = {
 	links: [
 		LinkPresets.Home,
+		LinkPresets.NewYear,
 		LinkPresets.Friends,
 		LinkPresets.Moments,
 		LinkPresets.Albums,

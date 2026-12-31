@@ -1,0 +1,413 @@
+---
+/**
+ * 2027 新年专题 · 特别公告 + 活动清单
+ * 活动全部来自 data.ts 的 newYearActivities：新增活动只需在数组末尾追加一项，
+ * 卡片序号、排版与响应式布局都会自动跟上。
+ */
+import { newYearActivities, newYearNotice } from "./data";
+
+const numbered = newYearActivities.map((activity, index) => ({
+	...activity,
+	number: String(index + 1).padStart(2, "0"),
+}));
+---
+
+<section class="ny-events" id="ny-events" aria-labelledby="ny-events-title">
+	<header class="ny-events__head">
+		<div class="ny-events__heading">
+			<p class="ny-overline">04 / PROGRAMME</p>
+			<h2 class="ny-events__title" id="ny-events-title">新岁启封 · 活动一览</h2>
+		</div>
+		<p class="ny-events__lead">
+			十一种走进新年的方式，从元旦这一天开始，陪你走进 2027。<br />
+			挑一件喜欢的开始，剩下的慢慢来。
+		</p>
+	</header>
+
+	<aside class="ny-notice" aria-label="新年特别公告">
+		<div class="ny-notice__top">
+			<span class="ny-notice__tag">
+				<i aria-hidden="true"></i>
+				{newYearNotice.label}
+			</span>
+			<span class="ny-notice__code">{newYearNotice.code}</span>
+		</div>
+		<h3 class="ny-notice__title">{newYearNotice.title}</h3>
+		<p class="ny-notice__body">{newYearNotice.body}</p>
+		<dl class="ny-notice__meta">
+			{
+				newYearNotice.meta.map((entry) => (
+					<div class="ny-notice__meta-item">
+						<dt>{entry.label}</dt>
+						<dd>{entry.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</aside>
+
+	<ul class="ny-events__grid">
+		{
+			numbered.map((activity) => (
+				<li
+					class:list={[
+						"ny-event",
+						`ny-event--${activity.accent ?? "mono"}`,
+						{ "ny-event--featured": activity.featured },
+					]}
+				>
+					<article class="ny-event__body">
+						<div class="ny-event__top">
+							<span class="ny-event__index" aria-hidden="true">
+								{activity.number}
+							</span>
+							<span class="ny-event__kind">{activity.kind}</span>
+						</div>
+						<h3 class="ny-event__title">{activity.title}</h3>
+						<p class="ny-event__desc">{activity.description}</p>
+						{(activity.time || activity.href) && (
+							<footer class="ny-event__foot">
+								{activity.time && <span class="ny-event__time">{activity.time}</span>}
+								{activity.href && (
+									<a
+										class="ny-event__action"
+										href={activity.href}
+										download={activity.download}
+									>
+										{activity.actionLabel ?? "查看"}
+										<span aria-hidden="true">→</span>
+									</a>
+								)}
+							</footer>
+						)}
+					</article>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.ny-events {
+		position: relative;
+		padding: clamp(2.5rem, 4.5vw, 4.25rem) clamp(1.25rem, 4vw, 3.5rem);
+		border: 1px solid var(--ny-line);
+		border-radius: var(--ny-radius);
+		background: linear-gradient(180deg, #0a0b0e 0%, #07080a 100%);
+	}
+
+	.ny-events__head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem 2rem;
+	}
+
+	.ny-events__title {
+		margin: 0.9rem 0 0;
+		font-size: clamp(1.75rem, 3.8vw, 3rem);
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: 0.06em;
+		color: var(--ny-ink);
+	}
+
+	.ny-events__lead {
+		margin: 0;
+		max-width: 26rem;
+		font-size: 0.92rem;
+		line-height: 1.85;
+		letter-spacing: 0.02em;
+		color: var(--ny-ink-soft);
+	}
+
+	/* ---------- 特别公告 ---------- */
+	.ny-notice {
+		position: relative;
+		overflow: hidden;
+		margin-top: clamp(1.25rem, 2.4vw, 2rem);
+		padding: clamp(1.25rem, 3vw, 2.25rem);
+		border: 1px solid var(--ny-line-strong);
+		border-radius: var(--ny-radius-m);
+		background:
+			radial-gradient(80% 130% at 100% 0%, rgba(224, 74, 63, 0.13), transparent 60%),
+			radial-gradient(70% 120% at 0% 100%, rgba(216, 195, 156, 0.09), transparent 60%),
+			rgba(255, 255, 255, 0.025);
+	}
+
+	.ny-notice::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		width: 3px;
+		background: linear-gradient(180deg, var(--ny-red), rgba(224, 74, 63, 0) 70%);
+	}
+
+	.ny-notice__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.ny-notice__tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.22em;
+		color: var(--ny-red);
+	}
+
+	.ny-notice__tag i {
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+		background: var(--ny-red);
+		box-shadow: 0 0 0 0.25rem rgba(224, 74, 63, 0.16);
+	}
+
+	.ny-notice__code {
+		font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+		font-size: 0.66rem;
+		letter-spacing: 0.14em;
+		color: var(--ny-muted);
+	}
+
+	.ny-notice__title {
+		margin: 0.7rem 0 0;
+		font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0.03em;
+		color: var(--ny-ink);
+	}
+
+	.ny-notice__body {
+		margin: 0.75rem 0 0;
+		max-width: 62ch;
+		font-size: 0.92rem;
+		line-height: 1.95;
+		letter-spacing: 0.015em;
+		color: var(--ny-ink-soft);
+	}
+
+	.ny-notice__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 2.5rem;
+		margin: 1.35rem 0 0;
+		padding-top: 1.05rem;
+		border-top: 1px dashed var(--ny-line);
+	}
+
+	.ny-notice__meta-item {
+		min-width: 0;
+	}
+
+	.ny-notice__meta dt {
+		font-size: 0.68rem;
+		letter-spacing: 0.16em;
+		color: var(--ny-muted);
+	}
+
+	.ny-notice__meta dd {
+		margin: 0.3rem 0 0;
+		font-size: 0.86rem;
+		letter-spacing: 0.03em;
+		color: var(--ny-ink);
+	}
+
+	/* ---------- 活动卡片 ---------- */
+	.ny-events__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		gap: clamp(0.75rem, 1.2vw, 1rem);
+		margin: clamp(1.25rem, 2.2vw, 1.75rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ny-event {
+		--ny-accent: var(--ny-ink-soft);
+		--ny-accent-soft: rgba(255, 255, 255, 0.06);
+		position: relative;
+		display: flex;
+		overflow: hidden;
+		border: 1px solid var(--ny-line);
+		border-radius: var(--ny-radius-m);
+		background: rgba(255, 255, 255, 0.028);
+		transition:
+			transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+			border-color 0.3s ease,
+			background-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	.ny-event--red {
+		--ny-accent: var(--ny-red);
+		--ny-accent-soft: rgba(224, 74, 63, 0.14);
+	}
+
+	.ny-event--gold {
+		--ny-accent: var(--ny-gold);
+		--ny-accent-soft: rgba(216, 195, 156, 0.13);
+	}
+
+	.ny-event--mono {
+		--ny-accent: var(--ny-ink-soft);
+		--ny-accent-soft: rgba(255, 255, 255, 0.06);
+	}
+
+	.ny-event::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(110% 100% at 100% 0%, var(--ny-accent-soft), transparent 60%);
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		pointer-events: none;
+	}
+
+	.ny-event--featured::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 2px;
+		background: linear-gradient(90deg, var(--ny-accent), transparent);
+		opacity: 0.85;
+	}
+
+	.ny-event__body {
+		position: relative;
+		z-index: 1;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-width: 0;
+		padding: clamp(1.1rem, 2vw, 1.5rem);
+	}
+
+	.ny-event__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.ny-event__index {
+		font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		color: var(--ny-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ny-event__kind {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.28rem 0.6rem;
+		border: 1px solid var(--ny-line);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.03);
+		font-size: 0.68rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0.14em;
+		color: var(--ny-accent);
+	}
+
+	.ny-event__title {
+		margin: 0.15rem 0 0;
+		font-size: clamp(1.05rem, 1.45vw, 1.24rem);
+		font-weight: 600;
+		line-height: 1.45;
+		letter-spacing: 0.02em;
+		color: var(--ny-ink);
+		text-wrap: balance;
+	}
+
+	.ny-event__desc {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.8;
+		letter-spacing: 0.01em;
+		color: var(--ny-ink-soft);
+	}
+
+	.ny-event__foot {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: auto;
+		padding-top: 0.85rem;
+	}
+
+	.ny-event__time {
+		font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+		font-size: 0.66rem;
+		letter-spacing: 0.06em;
+		color: var(--ny-muted);
+	}
+
+	.ny-event__action {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-left: auto;
+		padding-bottom: 0.15rem;
+		border-bottom: 1px solid var(--ny-line-strong);
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--ny-ink);
+		text-decoration: none;
+		transition:
+			color 0.2s ease,
+			border-color 0.2s ease,
+			gap 0.2s ease;
+	}
+
+	.ny-event__action:hover {
+		gap: 0.5rem;
+		color: var(--ny-gold);
+		border-color: var(--ny-gold);
+	}
+
+	.ny-event__action:focus-visible {
+		outline: 2px solid var(--ny-gold);
+		outline-offset: 3px;
+		border-radius: 3px;
+	}
+
+	@media (hover: hover) {
+		.ny-event:hover {
+			transform: translateY(-3px);
+			border-color: var(--ny-line-strong);
+			background: rgba(255, 255, 255, 0.045);
+			box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.9);
+		}
+
+		.ny-event:hover::before {
+			opacity: 1;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.ny-events__lead br {
+			display: none;
+		}
+
+		.ny-notice__meta {
+			gap: 0.85rem 1.5rem;
+		}
+	}
+</style>

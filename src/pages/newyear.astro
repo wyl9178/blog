@@ -1,0 +1,91 @@
+---
+/**
+ * 2027 新年特别活动 · 新岁启封
+ * 独立活动页：/newyear/（导航栏入口见 shirones/config/navBarConfig.ts 的 NewYear 预设）
+ * 视觉与交互组件都在 src/components/newyear/ 下，后续扩内容只需编辑其中的 data.ts。
+ */
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import "../components/newyear/newyear.css";
+import NewYearHero from "../components/newyear/NewYearHero.astro";
+import NewYearCountdown from "../components/newyear/NewYearCountdown.svelte";
+import NewYearBlessing from "../components/newyear/NewYearBlessing.svelte";
+import NewYearEvents from "../components/newyear/NewYearEvents.astro";
+
+// 2027 年元旦：2027-01-01 00:00 于 Asia/Shanghai（UTC+8）
+// = 2026-12-31 16:00 UTC。用 UTC 时间戳比较，访客所在时区不会影响结果。
+const targetMs = Date.UTC(2026, 11, 31, 16, 0, 0);
+
+const title = "2027 新年特别活动 · 新岁启封";
+const description =
+	"NEW YEAR 2027 · 新岁启封。2027 新年特别活动：元旦倒计时、随机新岁签、新年壁纸与十一种走进新年的方式。";
+---
+
+<MainGridLayout title={title} description={description}>
+	<div class="ny-page">
+		<NewYearHero />
+		<NewYearCountdown targetMs={targetMs} client:visible />
+		<NewYearBlessing client:visible />
+		<NewYearEvents />
+
+		<section class="ny-outro" aria-labelledby="ny-outro-title">
+			<p class="ny-overline">05 / A NOTE TO 2027</p>
+			<h2 class="ny-outro__title" id="ny-outro-title">
+				愿你的 2027，<br />
+				有值得奔赴的事，<br />
+				也有可以回头的人。
+			</h2>
+			<div class="ny-outro__actions">
+				<a class="ny-btn ny-btn--ghost" href="/">← 回到博客首页</a>
+				<a class="ny-btn ny-btn--ghost" href="/archive/">翻阅 2026 的存档</a>
+			</div>
+			<p class="ny-outro__foot">2027 · 新岁启封 · NEW YEAR SPECIAL</p>
+		</section>
+	</div>
+</MainGridLayout>
+
+<style>
+	.ny-outro {
+		padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+		border: 1px solid var(--ny-line);
+		border-radius: var(--ny-radius);
+		background:
+			radial-gradient(70% 90% at 50% 0%, rgba(216, 195, 156, 0.07), transparent 62%),
+			linear-gradient(170deg, #0c0d10 0%, #08090b 100%);
+		text-align: center;
+	}
+
+	.ny-outro :global(.ny-overline) {
+		justify-content: center;
+	}
+
+	.ny-outro__title {
+		margin: 0.9rem 0 0;
+		font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+		font-weight: 500;
+		line-height: 1.7;
+		letter-spacing: 0.06em;
+		color: var(--ny-ink);
+	}
+
+	.ny-outro__actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+
+	.ny-outro__foot {
+		margin: 2.25rem 0 0;
+		font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+		font-size: 0.66rem;
+		letter-spacing: 0.22em;
+		color: var(--ny-muted);
+	}
+
+	@media (max-width: 639px) {
+		.ny-outro__title br {
+			display: none;
+		}
+	}
+</style>

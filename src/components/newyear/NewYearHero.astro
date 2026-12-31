@@ -1,0 +1,594 @@
+---
+/**
+ * 2027 新年专题 · 主视觉
+ * 大号 2027、星空、烟花与流光都是纯 CSS / SVG，不依赖第三方库。
+ * 交互只包含两个锚点入口与一颗隐藏的星火（NewYearSecret）。
+ */
+import NewYearSecret from "./NewYearSecret.svelte";
+
+// 固定种子生成星点，构建多次结果一致，不会造成无意义的 diff。
+function seeded(index: number): number {
+	const value = Math.sin(index * 12.9898 + 4.1414) * 43758.5453;
+	return value - Math.floor(value);
+}
+
+const stars = Array.from({ length: 30 }, (_, index) => ({
+	x: +(2 + seeded(index + 1) * 96).toFixed(2),
+	y: +(3 + seeded(index + 31) * 90).toFixed(2),
+	size: +(1 + seeded(index + 61) * 2.1).toFixed(2),
+	duration: +(4 + seeded(index + 91) * 6).toFixed(2),
+	delay: +(seeded(index + 121) * 8).toFixed(2),
+	opacity: +(0.25 + seeded(index + 151) * 0.55).toFixed(2),
+}));
+
+const fireworkRays = Array.from({ length: 18 }, (_, index) => ({
+	angle: (360 / 18) * index,
+	length: index % 3 === 0 ? 82 : index % 2 === 0 ? 64 : 74,
+}));
+---
+
+<section class="ny-hero" id="ny-hero" aria-labelledby="ny-hero-title">
+	<div class="ny-hero__ambient" aria-hidden="true">
+		<div class="ny-hero__grid"></div>
+		<div class="ny-hero__glow ny-hero__glow--red"></div>
+		<div class="ny-hero__glow ny-hero__glow--gold"></div>
+		<div class="ny-hero__beam"></div>
+		<div class="ny-hero__meteor"></div>
+
+		<div class="ny-hero__stars">
+			{
+				stars.map((star) => (
+					<i
+						style={`left:${star.x}%;top:${star.y}%;width:${star.size}px;height:${star.size}px;--ny-star-op:${star.opacity};--ny-tw:${star.duration}s;--ny-delay:-${star.delay}s`}
+					></i>
+				))
+			}
+		</div>
+
+		<svg class="ny-hero__burst ny-hero__burst--gold" viewBox="0 0 200 200" aria-hidden="true">
+			{
+				fireworkRays.map((ray) => (
+					<>
+						<line
+							x1="100"
+							y1="100"
+							x2="100"
+							y2={100 - ray.length}
+							transform={`rotate(${ray.angle} 100 100)`}
+						/>
+						<circle cx="100" cy={100 - ray.length} r="1.3" transform={`rotate(${ray.angle} 100 100)`} />
+					</>
+				))
+			}
+			<circle cx="100" cy="100" r="2.2" />
+		</svg>
+		<svg class="ny-hero__burst ny-hero__burst--red" viewBox="0 0 200 200" aria-hidden="true">
+			{
+				fireworkRays.slice(0, 12).map((ray) => (
+					<line
+						x1="100"
+						y1="100"
+						x2="100"
+						y2={100 - ray.length}
+						transform={`rotate(${ray.angle + 12} 100 100)`}
+					/>
+				))
+			}
+			<circle cx="100" cy="100" r="2" />
+		</svg>
+	</div>
+
+	<div class="ny-hero__inner">
+		<header class="ny-hero__top">
+			<p class="ny-hero__notice">
+				<span class="ny-hero__notice-dot" aria-hidden="true"></span>
+				2027 新年特别活动 · 新岁启封
+			</p>
+			<p class="ny-hero__period">2027.01.01 — 01.03</p>
+		</header>
+
+		<div class="ny-hero__main">
+			<p class="ny-hero__eyebrow">
+				<span>NEW YEAR</span>
+				<span class="ny-hero__eyebrow-line" aria-hidden="true"></span>
+				<span>2027</span>
+			</p>
+
+			<h1 class="ny-hero__title" id="ny-hero-title">
+				<span class="ny-hero__year" aria-hidden="true">2027</span>
+				<span class="ny-hero__title-cn">新岁启封</span>
+				<span class="ny-sr-only">2027 新年特别活动</span>
+			</h1>
+
+			<p class="ny-hero__lead">
+				时间合上旧页，光从新的一行开始。<br />
+				愿你在 2027，仍有好奇、勇气，和向前的沉静。
+			</p>
+
+			<div class="ny-hero__actions">
+				<a class="ny-btn ny-btn--primary" href="#ny-blessing">
+					领取新年祝福 <span aria-hidden="true">✦</span>
+				</a>
+				<a class="ny-btn ny-btn--ghost" href="#ny-events">
+					查看新年活动 <span aria-hidden="true">↓</span>
+				</a>
+			</div>
+		</div>
+
+		<footer class="ny-hero__foot">
+			<span class="ny-hero__scroll" aria-hidden="true">向下启封<i></i></span>
+			<span class="ny-hero__motto">2026 辞岁 · 2027 启新</span>
+			<NewYearSecret client:load />
+		</footer>
+	</div>
+</section>
+
+<style>
+.ny-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	min-height: clamp(36rem, 82vh, 51rem);
+	border: 1px solid var(--ny-line);
+	border-radius: var(--ny-radius);
+	background:
+		radial-gradient(120% 100% at 86% 4%, rgba(224, 74, 63, 0.1) 0%, transparent 55%),
+		radial-gradient(80% 70% at 4% 100%, rgba(216, 195, 156, 0.08) 0%, transparent 60%),
+		linear-gradient(158deg, #0d0f13 0%, #07080a 56%, #08090b 100%);
+}
+
+.ny-hero__inner {
+	position: relative;
+	z-index: 2;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	padding: clamp(1.25rem, 3.2vw, 2.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.ny-hero__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	color: var(--ny-ink-soft);
+}
+
+.ny-hero__notice {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0;
+	font-weight: 500;
+}
+
+.ny-hero__notice-dot {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	background: var(--ny-red);
+	box-shadow: 0 0 0 0.25rem rgba(224, 74, 63, 0.16);
+	animation: ny-pulse 2.6s ease-in-out infinite;
+}
+
+.ny-hero__period {
+	margin: 0;
+	font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+	font-size: 0.7rem;
+	letter-spacing: 0.16em;
+	color: var(--ny-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.ny-hero__main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: clamp(0.7rem, 1.5vw, 1.15rem);
+	margin-block: auto;
+	max-width: 100%;
+}
+
+.ny-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	font-family: var(--m3e-font-mono-family, ui-monospace, Consolas, monospace);
+	font-size: clamp(0.66rem, 1.1vw, 0.78rem);
+	letter-spacing: 0.34em;
+	text-transform: uppercase;
+	color: var(--ny-ink-soft);
+}
+
+.ny-hero__eyebrow-line {
+	width: clamp(2rem, 5vw, 4rem);
+	height: 1px;
+	background: linear-gradient(90deg, var(--ny-red), transparent);
+}
+
+.ny-hero__title {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(0.35rem, 1.1vw, 0.85rem);
+	margin: 0;
+	font-weight: 400;
+}
+
+.ny-hero__year {
+	display: block;
+	color: var(--ny-ink);
+	font-size: clamp(4.5rem, 17.5vw, 16.5rem);
+	font-weight: 200;
+	line-height: 0.78;
+	letter-spacing: -0.055em;
+	font-variant-numeric: tabular-nums;
+	animation:
+		ny-year-float 11s ease-in-out infinite,
+		ny-year-sheen 16s ease-in-out infinite;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+	.ny-hero__year {
+		background: linear-gradient(
+			115deg,
+			#f4f1eb 0%,
+			#a9adb5 28%,
+			#f7f4ee 52%,
+			#8f939b 72%,
+			#e7d6b2 100%
+		);
+		background-size: 220% 100%;
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		color: transparent;
+	}
+}
+
+.ny-hero__title-cn {
+	display: block;
+	padding-left: 0.14em;
+	font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.16em;
+	color: var(--ny-ink);
+}
+
+.ny-hero__lead {
+	max-width: 36rem;
+	margin: 0.35rem 0 0;
+	font-size: clamp(0.95rem, 1.25vw, 1.075rem);
+	line-height: 1.9;
+	letter-spacing: 0.02em;
+	color: var(--ny-ink-soft);
+}
+
+.ny-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 0.4rem;
+}
+
+.ny-hero__foot {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--ny-line);
+	font-size: 0.72rem;
+	letter-spacing: 0.12em;
+	color: var(--ny-muted);
+}
+
+.ny-hero__scroll {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	color: var(--ny-ink-soft);
+}
+
+.ny-hero__scroll i {
+	display: inline-block;
+	width: 1px;
+	height: 1.2rem;
+	background: linear-gradient(180deg, var(--ny-gold), transparent);
+	transform-origin: top;
+	animation: ny-drip 2.4s ease-in-out infinite;
+}
+
+.ny-hero__motto {
+	margin-left: auto;
+	letter-spacing: 0.18em;
+	color: var(--ny-muted);
+}
+
+/* ---------- ambient layers ---------- */
+.ny-hero__ambient {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.ny-hero__grid {
+	position: absolute;
+	inset: -1px;
+	background-image:
+		linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+	background-size: clamp(48px, 6vw, 84px) clamp(48px, 6vw, 84px);
+	-webkit-mask-image: radial-gradient(90% 80% at 72% 30%, #000 10%, transparent 78%);
+	mask-image: radial-gradient(90% 80% at 72% 30%, #000 10%, transparent 78%);
+}
+
+.ny-hero__glow {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(10px);
+}
+
+.ny-hero__glow--red {
+	width: min(58rem, 80vw);
+	aspect-ratio: 1;
+	top: -32%;
+	right: -22%;
+	background: radial-gradient(
+		circle,
+		rgba(224, 74, 63, 0.24) 0%,
+		rgba(224, 74, 63, 0.08) 38%,
+		transparent 70%
+	);
+}
+
+.ny-hero__glow--gold {
+	width: min(46rem, 70vw);
+	aspect-ratio: 1;
+	bottom: -42%;
+	left: -18%;
+	background: radial-gradient(
+		circle,
+		rgba(216, 195, 156, 0.16) 0%,
+		rgba(216, 195, 156, 0.04) 42%,
+		transparent 72%
+	);
+}
+
+.ny-hero__beam {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 36%;
+	opacity: 0.7;
+	transform: translateX(-100%) skewX(-18deg);
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.045) 45%,
+		rgba(216, 195, 156, 0.08) 50%,
+		rgba(255, 255, 255, 0.045) 55%,
+		transparent
+	);
+	animation: ny-beam 15s linear infinite;
+}
+
+.ny-hero__meteor {
+	position: absolute;
+	top: 9%;
+	left: -20%;
+	width: 32%;
+	height: 1px;
+	opacity: 0;
+	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+	transform: rotate(16deg);
+	animation: ny-meteor 19s linear infinite;
+}
+
+.ny-hero__stars {
+	position: absolute;
+	inset: 0;
+}
+
+.ny-hero__stars i {
+	position: absolute;
+	display: block;
+	border-radius: 50%;
+	background: #fff;
+	opacity: var(--ny-star-op, 0.5);
+	box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+	animation: ny-twinkle var(--ny-tw, 5s) ease-in-out var(--ny-delay, 0s) infinite alternate;
+}
+
+.ny-hero__stars i:nth-child(4n) {
+	background: var(--ny-gold);
+	box-shadow: 0 0 7px rgba(216, 195, 156, 0.65);
+}
+
+.ny-hero__burst {
+	position: absolute;
+	width: clamp(10rem, 22vw, 22rem);
+	height: auto;
+	opacity: 0;
+	color: var(--ny-gold);
+	fill: currentColor;
+	stroke: currentColor;
+	transform-origin: center;
+	animation: ny-burst 11s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.ny-hero__burst line {
+	stroke-width: 0.9;
+	stroke-linecap: round;
+}
+
+.ny-hero__burst circle {
+	stroke: none;
+}
+
+.ny-hero__burst--gold {
+	top: 11%;
+	right: 2%;
+	animation-delay: -2s;
+}
+
+.ny-hero__burst--red {
+	top: 30%;
+	right: 18%;
+	width: clamp(7rem, 14vw, 13rem);
+	color: var(--ny-red);
+	animation-delay: -7.5s;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes ny-year-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-7px);
+	}
+}
+
+@keyframes ny-year-sheen {
+	0%,
+	100% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+}
+
+@keyframes ny-pulse {
+	50% {
+		opacity: 0.6;
+		box-shadow: 0 0 0 0.45rem rgba(224, 74, 63, 0.05);
+	}
+}
+
+@keyframes ny-drip {
+	0%,
+	100% {
+		transform: scaleY(0.25);
+		opacity: 0.3;
+	}
+	50% {
+		transform: scaleY(1);
+		opacity: 1;
+	}
+}
+
+@keyframes ny-beam {
+	from {
+		transform: translateX(-100%) skewX(-18deg);
+	}
+	to {
+		transform: translateX(430%) skewX(-18deg);
+	}
+}
+
+@keyframes ny-meteor {
+	0%,
+	84% {
+		opacity: 0;
+		transform: translate3d(0, 0, 0) rotate(16deg);
+	}
+	85% {
+		opacity: 0.7;
+	}
+	96% {
+		opacity: 0;
+		transform: translate3d(90vw, 28vh, 0) rotate(16deg);
+	}
+	100% {
+		opacity: 0;
+		transform: translate3d(90vw, 28vh, 0) rotate(16deg);
+	}
+}
+
+@keyframes ny-twinkle {
+	from {
+		transform: scale(0.8);
+		opacity: var(--ny-star-op, 0.4);
+	}
+	to {
+		transform: scale(1.25);
+		opacity: 1;
+	}
+}
+
+@keyframes ny-burst {
+	0% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+	6% {
+		opacity: 0.65;
+	}
+	18% {
+		opacity: 0.4;
+		transform: scale(1);
+	}
+	30% {
+		opacity: 0;
+		transform: scale(1.08);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+}
+
+@media (max-width: 639px) {
+	.ny-hero {
+		min-height: 80svh;
+	}
+
+	.ny-hero__period,
+	.ny-hero__motto {
+		display: none;
+	}
+
+	.ny-hero__lead br {
+		display: none;
+	}
+
+	.ny-hero__actions {
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.ny-hero__actions .ny-btn {
+		width: 100%;
+	}
+
+	.ny-hero__title-cn {
+		letter-spacing: 0.12em;
+	}
+
+	.ny-hero__burst--red,
+	.ny-hero__meteor,
+	.ny-hero__beam {
+		display: none;
+	}
+
+	.ny-hero__grid {
+		background-size: 44px 44px;
+	}
+
+	.ny-hero__foot {
+		gap: 0.75rem;
+	}
+}
+</style>

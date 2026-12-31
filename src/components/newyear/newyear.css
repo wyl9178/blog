@@ -1,0 +1,190 @@
+/* ==========================================================================
+   2027 新年特别活动 — page-scoped styles
+   Everything here is scoped by .ny-page or :has(.ny-page) so other routes
+   never pick up this event's visual language.
+   ========================================================================== */
+
+/* Fill the whole content column on the event page by collapsing the regular
+   sidebar grid. `:has()` is supported by every current evergreen browser; the
+   page still lays out cleanly in the regular grid without it. */
+@supports selector(:has(*)) {
+	body:has(.ny-page) #main-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* The event page has its own hero, so skip the site banner and the
+	   archive/category chips that normally sit above the content column. */
+	body:has(.ny-page) #banner-wrapper,
+	body:has(.ny-page) #category-bar-region {
+		display: none !important;
+	}
+
+	/* The banner-less shell normally relies on the banner height; pin the
+	   main column just below the sticky top app bar instead. */
+	body:has(.ny-page) #main-layout {
+		top: 5.5rem !important;
+	}
+
+	body:has(.ny-page) #top-row {
+		height: auto !important;
+	}
+
+	body:has(.ny-page) #main-grid > #sidebar,
+	body:has(.ny-page) #main-grid > #sidebar-secondary {
+		display: none;
+	}
+
+	body:has(.ny-page) #main-grid > #main-content-column {
+		grid-column: 1 / -1;
+		grid-row: 1;
+	}
+
+	body:has(.ny-page) #main-grid > .footer {
+		grid-column: 1 / -1;
+	}
+}
+
+.ny-page {
+	--ny-bg: #07080a;
+	--ny-surface: #0d0f12;
+	--ny-surface-2: #12151a;
+	--ny-ink: #f4f1eb;
+	--ny-ink-soft: #c7c9cf;
+	--ny-muted: #8a8f98;
+	--ny-line: rgba(244, 241, 235, 0.12);
+	--ny-line-strong: rgba(244, 241, 235, 0.24);
+	--ny-red: #e04a3f;
+	--ny-red-soft: rgba(224, 74, 63, 0.14);
+	--ny-gold: #d8c39c;
+	--ny-gold-soft: rgba(216, 195, 156, 0.14);
+	--ny-radius: var(--shape-corner-xl, 28px);
+	--ny-radius-m: var(--shape-corner-l, 16px);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1rem, 1.8vw, 1.5rem);
+	color: var(--ny-ink);
+	font-family: var(--font-sans);
+}
+
+.ny-page ::selection {
+	background: rgba(224, 74, 63, 0.38);
+	color: var(--ny-ink);
+}
+
+.ny-page [id] {
+	scroll-margin-top: 5.5rem;
+}
+
+.ny-page .ny-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.ny-page .ny-overline {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin: 0;
+	font-family: var(--font-sans);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--ny-gold);
+}
+
+.ny-page .ny-overline::before {
+	content: "";
+	width: 1.35rem;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.65;
+}
+
+/* Shared event buttons */
+.ny-page .ny-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	min-height: 3rem;
+	padding: 0 1.45rem;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-family: var(--font-sans);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	cursor: pointer;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		transform var(--m3e-duration-short, 150ms) var(--m3e-easing-standard, ease),
+		background-color var(--m3e-duration-short, 150ms) ease,
+		border-color var(--m3e-duration-short, 150ms) ease,
+		color var(--m3e-duration-short, 150ms) ease,
+		box-shadow var(--m3e-duration-short, 150ms) ease;
+}
+
+.ny-page .ny-btn:focus-visible {
+	outline: 2px solid var(--ny-gold);
+	outline-offset: 3px;
+}
+
+.ny-page .ny-btn:active {
+	transform: scale(0.97);
+}
+
+.ny-page .ny-btn--primary {
+	background: linear-gradient(135deg, #f3eee3 0%, #d6c7a8 100%);
+	color: #121316;
+	box-shadow: 0 12px 34px -16px rgba(216, 195, 156, 0.85);
+}
+
+.ny-page .ny-btn--primary:hover {
+	box-shadow: 0 14px 40px -14px rgba(216, 195, 156, 0.9);
+}
+
+.ny-page .ny-btn--red {
+	background: var(--ny-red);
+	color: #fff8f2;
+	box-shadow: 0 14px 36px -18px rgba(224, 74, 63, 0.95);
+}
+
+.ny-page .ny-btn--red:hover {
+	background: #ea5a4f;
+}
+
+.ny-page .ny-btn--ghost {
+	border-color: var(--ny-line-strong);
+	background: rgba(255, 255, 255, 0.035);
+	color: var(--ny-ink);
+}
+
+.ny-page .ny-btn--ghost:hover {
+	border-color: rgba(244, 241, 235, 0.4);
+	background: rgba(255, 255, 255, 0.085);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ny-page *,
+	.ny-page *::before,
+	.ny-page *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
