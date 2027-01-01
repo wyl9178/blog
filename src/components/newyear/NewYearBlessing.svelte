@@ -393,7 +393,7 @@
 		display: block;
 		height: 0.5em;
 		margin-bottom: 0.15em;
-		font-family: Georgia, "Times New Roman", serif;
+		font-family: inherit;
 		font-size: 2.6em;
 		line-height: 0.7;
 		color: var(--ny-gold);

@@ -3,3 +3,19 @@
   需要在 src/config/footerConfig.ts 中保持 enable: true；
   内容将注入在页脚版权信息上方；若文件留空或仅保留注释，则不会产生任何额外的 DOM 结构。
 -->
+<!--
+  全站字体回退：
+  NoonZhe Springtide 优先；它没有的字依次回退到原站字体
+  （正文：Outfit → Yozai；代码：JetBrains Mono → Yozai）。
+  只保留 <style>，页脚不显示任何额外文字。
+-->
+<style>
+	@import url("/fonts/legacy/legacy-fonts.css");
+
+	:root {
+		--m3e-font-sans: var(--font-body), "Outfit", var(--font-cjk), var(--font-body-fallback), "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+		--font-sans: var(--m3e-font-sans);
+		--m3e-font-mono-family: var(--font-mono-base), "JetBrains Mono Variable", var(--font-cjk), var(--m3e-font-mono-fallback);
+		--font-mono: var(--m3e-font-mono-family);
+	}
+</style>
