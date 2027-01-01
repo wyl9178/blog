@@ -31,6 +31,11 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 			url: "https://space.bilibili.com/3546704626322093",
 		},
 		{
+			name: "快手",
+			icon: "simple-icons:kuaishou",
+			url: "https://live.kuaishou.com/profile/3xm27k8uapfapyi",
+		},
+		{
 			name: "Telegram",
 			icon: "fa7-brands:telegram",
 			url: "https://t.me/WYLZNB"
